@@ -1,0 +1,18 @@
+[
+  {
+    "id": "d1",
+    "name": "Multimeter DT-9205A",
+    "powerW": 2,
+    "isPortable": true,
+    "manufacturedAt": "2023-11-05T10:15:00.000Z",
+    "tags": ["measure", "voltage", "resistance"]
+  },
+  {
+    "id": "d2",
+    "name": "Soldering Iron 60W",
+    "powerW": 60,
+    "isPortable": false,
+    "manufacturedAt": "2022-03-12T08:00:00.000Z",
+    "tags": ["solder", "repair", "electronics"]
+  }
+]
