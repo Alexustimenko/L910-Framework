@@ -1,11 +1,14 @@
-const path = require("path");
 const { createApp } = require("./framework/app");
 const { readJsonArray, writeJsonArray, uid } = require("./storage/jsonStore");
-
-const PORT = process.env.PORT ? Number(process.env.PORT) : 3000;
-
-const DEVICES_PATH = path.join(__dirname, "..", "data", "devices.json");
-const CIRCUITS_PATH = path.join(__dirname, "..", "data", "circuits.json");
+const {
+    PORT,
+    DEVICES_PATH,
+    CIRCUITS_PATH,
+    DEVICE_NAMES,
+    DEVICE_TAGS_POOL,
+    CIRCUIT_TITLES,
+    CIRCUIT_ELEMENTS_POOL
+} = require("./config");
 
 const app = createApp();
 
@@ -28,14 +31,11 @@ function randomFrom(arr) {
 }
 
 function randomDevice() {
-    const names = ["Multimeter", "Soldering Station", "Oscilloscope", "Power Supply", "Wire Stripper"];
-    const tagsPool = ["repair", "measure", "lab", "portable", "pro", "budget", "electronics"];
-
-    const tags = Array.from({ length: 3 }, () => randomFrom(tagsPool));
+    const tags = Array.from({ length: 3 }, () => randomFrom(DEVICE_TAGS_POOL));
 
     return {
         id: uid("d_"),
-        name: `${randomFrom(names)} ${Math.floor(Math.random() * 900 + 100)}`,
+        name: `${randomFrom(DEVICE_NAMES)} ${Math.floor(Math.random() * 900 + 100)}`,
         powerW: Math.floor(Math.random() * 200) + 1,
         isPortable: Math.random() > 0.5,
         manufacturedAt: new Date(Date.now() - Math.floor(Math.random() * 1e10)).toISOString(),
@@ -44,14 +44,11 @@ function randomDevice() {
 }
 
 function randomCircuit() {
-    const titles = ["LED Driver Circuit", "Amplifier Circuit", "Room Lighting Circuit", "Battery Charger Circuit"];
-    const elementsPool = ["resistor", "capacitor", "diode", "MOSFET", "transformer", "breaker", "switch", "LED"];
-
-    const elements = Array.from({ length: 3 }, () => randomFrom(elementsPool));
+    const elements = Array.from({ length: 3 }, () => randomFrom(CIRCUIT_ELEMENTS_POOL));
 
     return {
         id: uid("c_"),
-        title: randomFrom(titles),
+        title: randomFrom(CIRCUIT_TITLES),
         voltageV: randomFrom([5, 9, 12, 24, 48, 110, 220]),
         isActive: Math.random() > 0.5,
         createdAt: new Date(Date.now() - Math.floor(Math.random() * 1e10)).toISOString(),

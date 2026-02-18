@@ -1,5 +1,6 @@
 const http = require("http");
 const { URL } = require("url");
+const { JSON_BODY_LIMIT } = require("../config");
 
 function compilePath(path) {
 
@@ -225,7 +226,7 @@ function createApp() {
             req.on("data", (chunk) => {
                 raw += chunk;
 
-                if (raw.length > 1000000) {
+                if (raw.length > JSON_BODY_LIMIT) {
                     raw = "";
                     res.statusCode = 413;
                     res.setHeader("Content-Type", "application/json; charset=utf-8");
